@@ -1,10 +1,7 @@
-import os
 import secrets
 from pathlib import Path
 from typing import Dict
 
-import cloudinary
-import cloudinary.uploader
 from fastapi import HTTPException, UploadFile, status
 
 from app.config import get_settings
@@ -44,29 +41,36 @@ async def upload_product_image(file: UploadFile) -> Dict[str, str]:
 
     settings = get_settings()
     if settings.cloudinary_configured:
-        cloudinary.config(
-            cloud_name=settings.CLOUDINARY_CLOUD_NAME,
-            api_key=settings.CLOUDINARY_API_KEY,
-            api_secret=settings.CLOUDINARY_API_SECRET,
-            secure=True,
-        )
         try:
-            result = cloudinary.uploader.upload(
-                content,
-                folder="ecostore/products",
-                resource_type="image",
-                transformation=[{"quality": "auto", "fetch_format": "auto"}],
+            import cloudinary
+            import cloudinary.uploader
+        except ImportError:
+            cloudinary = None
+
+        if cloudinary is not None:
+            cloudinary.config(
+                cloud_name=settings.CLOUDINARY_CLOUD_NAME,
+                api_key=settings.CLOUDINARY_API_KEY,
+                api_secret=settings.CLOUDINARY_API_SECRET,
+                secure=True,
             )
-            return {
-                "url": result["secure_url"],
-                "public_id": result.get("public_id", ""),
-                "provider": "cloudinary",
-            }
-        except Exception as exc:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=f"Cloudinary upload failed: {str(exc)}",
-            )
+            try:
+                result = cloudinary.uploader.upload(
+                    content,
+                    folder="ecostore/products",
+                    resource_type="image",
+                    transformation=[{"quality": "auto", "fetch_format": "auto"}],
+                )
+                return {
+                    "url": result["secure_url"],
+                    "public_id": result.get("public_id", ""),
+                    "provider": "cloudinary",
+                }
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail=f"Cloudinary upload failed: {str(exc)}",
+                )
 
     # Local fallback for development before Cloudinary credentials are configured
     LOCAL_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)

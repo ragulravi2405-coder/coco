@@ -1,6 +1,5 @@
 from typing import Any, Dict
 
-import razorpay
 from fastapi import HTTPException, status
 
 from app.config import get_settings
@@ -17,6 +16,14 @@ def create_razorpay_order(amount_inr: float, receipt: str, notes: Dict[str, Any]
                 "Online payment gateway (Razorpay) is not configured yet. "
                 "Please set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env or use WhatsApp Order."
             ),
+        )
+
+    try:
+        import razorpay
+    except ImportError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Razorpay SDK is not installed on this server. Use Razorpay.me or WhatsApp Order.",
         )
 
     client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))

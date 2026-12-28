@@ -20,11 +20,18 @@ async def connect_to_mongo(mock: Optional[bool] = None) -> AsyncIOMotorDatabase:
         _client = AsyncMongoMockClient()
         _db = _client[settings.MONGODB_DB_NAME]
     else:
-        _client = AsyncIOMotorClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=10000,
-            uuidRepresentation="standard",
-        )
+        client_kwargs = {
+            "serverSelectionTimeoutMS": 10000,
+            "uuidRepresentation": "standard",
+        }
+        if settings.MONGODB_URI.startswith("mongodb+srv://"):
+            try:
+                import certifi
+
+                client_kwargs["tlsCAFile"] = certifi.where()
+            except ImportError:
+                pass
+        _client = AsyncIOMotorClient(settings.MONGODB_URI, **client_kwargs)
         _db = _client[settings.MONGODB_DB_NAME]
 
     await ensure_indexes(_db)
