@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#F2F0E8"/>
+  <ellipse cx="300" cy="495" rx="165" ry="26" fill="#1F4E3D" opacity="0.12"/>
+  <!-- Amber glass cleaner bottle -->
+  <rect x="210" y="185" width="180" height="300" rx="38" fill="#8C4B16"/>
+  <rect x="224" y="195" width="32" height="260" rx="16" fill="#B76D2C" opacity="0.45"/>
+  <rect x="264" y="130" width="72" height="60" rx="10" fill="#68360E"/>
+  <rect x="252" y="96" width="96" height="40" rx="10" fill="#1F4E3D"/>
+  <!-- Minimalist cream label -->
+  <rect x="228" y="265" width="144" height="150" rx="14" fill="#FAF8F4"/>
+  <path d="M276 340 C276 312, 300 294, 328 292 C324 320, 304 340, 276 340Z" fill="#1F4E3D"/>
+  <rect x="256" y="362" width="88" height="8" rx="4" fill="#1F4E3D" opacity="0.8"/>
+  <rect x="272" y="380" width="56" height="6" rx="3" fill="#8FA398"/>
+  <!-- Lemon slice & neem leaves -->
+  <circle cx="170" cy="455" r="46" fill="#F2C94C"/>
+  <circle cx="170" cy="455" r="36" fill="#FFF3B0"/>
+  <path d="M170 422 V488 M137 455 H203 M147 432 L193 478 M193 432 L147 478" stroke="#F2C94C" stroke-width="3"/>
+  <path d="M400 465 C418 415, 466 396, 504 405 C492 448, 448 475, 400 465Z" fill="#2D6A4F"/>
+</svg>

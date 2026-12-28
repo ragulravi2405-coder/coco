@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — TerraLeaf EcoStore</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg eco-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo.svg" alt="TerraLeaf" height="38" /></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="/profile">My Orders</a></li>
+        </ul>
+        <a href="/cart" class="cart-btn-nav"><i class="bi bi-bag"></i><span>Cart</span><span class="cart-count-badge" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <h1 class="section-title mb-4">Your Eco Shopping Cart</h1>
+    <div id="cart-page-content"></div>
+  </main>
+
+  <footer class="eco-footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small opacity-75">
+      <div>© 2026 TerraLeaf EcoStore</div>
+      <div><a href="/shop">Back to Shop</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/cart.js"></script>
+  <script>
+    function renderCartPage() {
+      const wrap = document.getElementById("cart-page-content");
+      const t = EcoCart.getTotals();
+
+      if (!t.items.length) {
+        wrap.innerHTML = `
+          <div class="eco-card text-center py-5">
+            <i class="bi bi-bag display-3 text-muted"></i>
+            <h4 class="mt-3">Your shopping cart is empty</h4>
+            <p class="text-muted">Explore our natural coconut scrubbers, plant-based cleaners, and eco home essentials.</p>
+            <a href="/shop" class="btn btn-eco mt-2">Start Shopping</a>
+          </div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="eco-card d-flex flex-column gap-3">
+              ${t.items
+                .map(
+                  (item) => `
+                <div class="d-flex flex-wrap align-items-center gap-3 pb-3 border-bottom">
+                  <img src="${EcoAPI.escapeHtml(item.image)}" alt="${EcoAPI.escapeHtml(item.name)}" width="84" height="84" class="rounded-3 object-fit-cover border" />
+                  <div class="flex-grow-1" style="min-width: 180px;">
+                    <a href="/product?id=${encodeURIComponent(item.product_id)}" class="fw-bold text-dark d-block mb-1">${EcoAPI.escapeHtml(item.name)}</a>
+                    <div class="small">
+                      <span class="fw-bold text-success">${EcoAPI.formatINR(item.selling_price)}</span>
+                      ${item.original_price > item.selling_price ? `<span class="text-muted text-decoration-line-through ms-1">${EcoAPI.formatINR(item.original_price)}</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="qty-control">
+                    <button type="button" onclick="EcoCart.updateQuantity('${item.product_id}', -1)">−</button>
+                    <input type="text" value="${item.quantity}" readonly />
+                    <button type="button" onclick="EcoCart.updateQuantity('${item.product_id}', 1)">+</button>
+                  </div>
+                  <div class="text-end" style="min-width: 85px;">
+                    <div class="fw-bold">${EcoAPI.formatINR(item.selling_price * item.quantity)}</div>
+                    <button type="button" class="btn btn-link btn-sm text-danger p-0 mt-1" onclick="EcoCart.removeItem('${item.product_id}')">
+                      <i class="bi bi-trash"></i> Remove
+                    </button>
+                  </div>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="eco-card sticky-top" style="top: 90px;">
+              <h5 class="fw-bold mb-3">Price Summary</h5>
+              ${
+                t.freeShippingRemaining > 0
+                  ? `<div class="alert alert-success py-2 small"><i class="bi bi-truck me-1"></i>Add <strong>${EcoAPI.formatINR(t.freeShippingRemaining)}</strong> more for <strong>FREE shipping</strong>!</div>`
+                  : `<div class="alert alert-success py-2 small"><i class="bi bi-check-circle-fill me-1"></i>You unlocked <strong>FREE plastic-free shipping</strong>!</div>`
+              }
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-muted">Items (${t.itemCount}) Subtotal</span>
+                <span>${EcoAPI.formatINR(t.subtotal)}</span>
+              </div>
+              <div class="d-flex justify-content-between small text-success mb-2">
+                <span>Total Discount</span>
+                <span>− ${EcoAPI.formatINR(t.discount)}</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-3">
+                <span class="text-muted">Shipping Charges</span>
+                <span>${t.shipping === 0 ? '<span class="text-success fw-bold">FREE</span>' : EcoAPI.formatINR(t.shipping)}</span>
+              </div>
+              <hr />
+              <div class="d-flex justify-content-between fs-5 fw-bold mb-4">
+                <span>Final Total</span>
+                <span class="text-success">${EcoAPI.formatINR(t.finalTotal)}</span>
+              </div>
+              <a href="/checkout" class="btn btn-eco w-100 btn-lg mb-2">Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="/shop" class="btn btn-eco-outline w-100">Continue Shopping</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCartPage);
+    window.addEventListener("ecocart:updated", renderCartPage);
+  </script>
+</body>
+</html>

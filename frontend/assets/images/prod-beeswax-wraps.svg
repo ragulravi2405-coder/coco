@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#F4F2EB"/>
+  <ellipse cx="300" cy="470" rx="185" ry="28" fill="#1F4E3D" opacity="0.1"/>
+  <!-- Stacked botanical beeswax wraps -->
+  <rect x="130" y="340" width="340" height="105" rx="18" fill="#DCE8DC" stroke="#B6CCB8" stroke-width="3"/>
+  <rect x="148" y="255" width="304" height="98" rx="18" fill="#EEDCB5" stroke="#D9BE84" stroke-width="3"/>
+  <rect x="166" y="175" width="268" height="92" rx="18" fill="#9BBF9E" stroke="#7EA782" stroke-width="3"/>
+  <!-- Botanical leaf print accents -->
+  <path d="M210 225 C215 202, 234 192, 250 194 C245 214, 230 226, 210 225Z" fill="#1F4E3D" opacity="0.7"/>
+  <path d="M350 228 C355 205, 374 195, 390 197 C385 217, 370 229, 350 228Z" fill="#1F4E3D" opacity="0.7"/>
+  <path d="M200 308 C205 288, 224 278, 240 280 C235 298, 220 308, 200 308Z" fill="#B57B32" opacity="0.65"/>
+  <!-- Jute twine tie -->
+  <rect x="288" y="168" width="24" height="284" rx="6" fill="#C49A6C"/>
+  <circle cx="300" cy="304" r="18" fill="#B08454"/>
+</svg>

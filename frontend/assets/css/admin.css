@@ -1,0 +1,176 @@
+/* ==========================================================================
+   TerraLeaf EcoStore — Admin Portal Stylesheet
+   ========================================================================== */
+
+:root {
+  --adm-sidebar: #142b22;
+  --adm-sidebar-hover: #1e3d31;
+  --adm-accent: #1f4e3d;
+  --adm-earth: #c67d3b;
+  --adm-bg: #f4f6f4;
+  --adm-card: #ffffff;
+  --adm-border: #e3e8e4;
+  --adm-text: #1a2b24;
+  --adm-muted: #5f7268;
+}
+
+body.admin-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--adm-bg);
+  color: var(--adm-text);
+  margin: 0;
+}
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 256px;
+  background: var(--adm-sidebar);
+  color: #dce8e0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1040;
+}
+
+.admin-sidebar-brand {
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.admin-nav {
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.admin-nav a {
+  color: #c5d6cc;
+  text-decoration: none;
+  padding: 0.72rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.18s ease;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+  background: var(--adm-sidebar-hover);
+  color: #ffffff;
+}
+
+.admin-nav a.active {
+  box-shadow: inset 3px 0 0 var(--adm-earth);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: var(--adm-card);
+  border-bottom: 1px solid var(--adm-border);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.kpi-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 43, 34, 0.06);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--adm-muted);
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-top: 0.35rem;
+  color: var(--adm-text);
+}
+
+.admin-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 290px;
+}
+
+.admin-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #142b22 0%, #23503e 100%);
+  padding: 1.5rem;
+}
+
+.admin-login-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.25rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -270px;
+    transition: left 0.25s ease;
+  }
+  .admin-sidebar.open {
+    left: 0;
+  }
+  .admin-content {
+    padding: 1rem;
+  }
+}
