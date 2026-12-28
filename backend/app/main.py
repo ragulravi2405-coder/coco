@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -7,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
-from app.database import close_mongo_connection, connect_to_mongo
+from app.database import close_mongo_connection, connect_to_mongo, get_db_status
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.security import SecurityHeadersMiddleware
 from app.routes import (
@@ -88,9 +89,15 @@ def create_app() -> FastAPI:
     app.include_router(admin_customers.router)
     app.include_router(admin_analytics.router)
 
+    @app.get("/health", tags=["Health"])
     @app.get("/api/health", tags=["Health"])
     async def health_check():
-        return {"status": "ok", "app": settings.APP_NAME}
+        db_state = get_db_status()
+        return {
+            "status": "ok",
+            "app": settings.APP_NAME,
+            "database": "connected" if db_state["connected"] else "disconnected",
+        }
 
     # Serve Static Assets
     assets_dir = FRONTEND_DIR / "assets"
@@ -173,3 +180,10 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port)
